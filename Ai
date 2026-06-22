@@ -1,0 +1,732 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6366f1;
+    --secondary-color: #8b5cf6;
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --light-bg: #f8fafc;
+    --border-color: #e2e8f0;
+    --text-color: #1e293b;
+    --text-light: #64748b;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+main {
+    padding: 40px;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+section h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.upload-section {
+    background: var(--light-bg);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.upload-area {
+    border: 3px dashed var(--primary-color);
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.upload-area:hover {
+    border-color: var(--secondary-color);
+    background: #f0f4ff;
+}
+
+.upload-area p {
+    font-size: 1.1em;
+    color: var(--text-light);
+}
+
+.progress {
+    width: 100%;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.content-box, .summary-box {
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto;
+    line-height: 1.8;
+}
+
+.placeholder {
+    color: var(--text-light);
+    font-style: italic;
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--light-bg);
+    border-radius: 8px;
+}
+
+.controls label {
+    font-weight: 600;
+}
+
+.controls select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: white;
+    width: 100%;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #059669;
+}
+
+.btn-success:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.error-message {
+    background: #fecaca;
+    border: 1px solid var(--error-color);
+    color: var(--error-color);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    color: white;
+    font-size: 1.2em;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+    main {
+        padding: 20px;
+    }
+}* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6366f1;
+    --secondary-color: #8b5cf6;
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --light-bg: #f8fafc;
+    --border-color: #e2e8f0;
+    --text-color: #1e293b;
+    --text-light: #64748b;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+main {
+    padding: 40px;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+section h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.upload-section {
+    background: var(--light-bg);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.upload-area {
+    border: 3px dashed var(--primary-color);
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.upload-area:hover {
+    border-color: var(--secondary-color);
+    background: #f0f4ff;
+}
+
+.upload-area p {
+    font-size: 1.1em;
+    color: var(--text-light);
+}
+
+.progress {
+    width: 100%;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.content-box, .summary-box {
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto;
+    line-height: 1.8;
+}
+
+.placeholder {
+    color: var(--text-light);
+    font-style: italic;
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--light-bg);
+    border-radius: 8px;
+}
+
+.controls label {
+    font-weight: 600;
+}
+
+.controls select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: white;
+    width: 100%;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #059669;
+}
+
+.btn-success:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.error-message {
+    background: #fecaca;
+    border: 1px solid var(--error-color);
+    color: var(--error-color);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    color: white;
+    font-size: 1.2em;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+    main {
+        padding: 20px;
+    }
+}
+// ⚠️ แทนที่ YOUR_API_KEY ด้วย API Key ของคุณ
+const GOOGLE_API_KEY = 'AQ.Ab8RN6KVt2cq29HTmZgBnxbjZzXYGjbMiJnZDcYD3U9ks0JdeA';
+const GOOGLE_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent';
+
+// DOM Elements
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('fileInput');
+const fileInfo = document.getElementById('fileInfo');
+const fileName = document.getElementById('fileName');
+const progressBar = document.getElementById('progressBar');
+const progressText = document.getElementById('progressText');
+const originalContent = document.getElementById('originalContent');
+const summaryContent = document.getElementById('summaryContent');
+const summaryLevel = document.getElementById('summaryLevel');
+const summarizeBtn = document.getElementById('summarizeBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const errorMessage = document.getElementById('errorMessage');
+const loading = document.getElementById('loading');
+
+let extractedText = '';
+let summarizedText = '';
+
+// Event Listeners
+uploadArea.addEventListener('click', () => fileInput.click());
+uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.style.borderColor = '#10b981';
+    uploadArea.style.background = '#f0fdf4';
+});
+uploadArea.addEventListener('dragleave', (e) => {
+    e.preventDefault();
+    uploadArea.style.borderColor = '#6366f1';
+    uploadArea.style.background = 'white';
+});
+uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.style.borderColor = '#6366f1';
+    uploadArea.style.background = 'white';
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        fileInput.files = files;
+        handleFileSelect();
+    }
+});
+
+fileInput.addEventListener('change', handleFileSelect);
+summarizeBtn.addEventListener('click', handleSummarize);
+downloadBtn.addEventListener('click', handleDownloadPDF);
+
+async function handleFileSelect() {
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    fileName.textContent = file.name;
+    fileInfo.style.display = 'block';
+
+    try {
+        showLoading(true);
+        
+        if (file.type.startsWith('image/')) {
+            await extractTextFromImage(file);
+        } else if (file.type === 'text/plain') {
+            extractedText = await file.text();
+            updateProgress(100, 'เสร็จสิ้น');
+        } else {
+            showError('ประเภทไฟล์ไม่รองรับ โปรดอัปโหลดรูปภาพหรือไฟล์ข้อความ');
+            return;
+        }
+
+        displayContent(extractedText, originalContent);
+        summarizeBtn.disabled = false;
+        summarizedText = '';
+        displayContent('', summaryContent);
+        downloadBtn.disabled = true;
+
+        hideError();
+        showLoading(false);
+    } catch (error) {
+        console.error('Error:', error);
+        showError('เกิดข้อผิดพลาด: ' + error.message);
+        showLoading(false);
+    }
+}
+
+async function extractTextFromImage(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        
+        reader.onload = async (e) => {
+            try {
+                updateProgress(30, 'กำลังประมวลผลรูปภาพ...');
+                
+                const result = await Tesseract.recognize(
+                    e.target.result,
+                    'tha+eng',
+                    {
+                        logger: m => {
+                            const percent = Math.round(m.progress * 100);
+                            updateProgress(30 + (percent * 0.7), 'OCR: ' + percent + '%');
+                        }
+                    }
+                );
+                
+                extractedText = result.data.text;
+                updateProgress(100, 'เสร็จสิ้น');
+                resolve();
+            } catch (error) {
+                reject(error);
+            }
+        };
+        
+        reader.readAsDataURL(file);
+    });
+}
+
+function updateProgress(percent, status = '') {
+    progressBar.style.width = percent + '%';
+    progressText.textContent = Math.round(percent) + '%' + (status ? ' - ' + status : '');
+}
+
+function displayContent(content, container) {
+    if (!content || content.trim() === '') {
+        container.innerHTML = '<p class="placeholder">ไม่มีเนื้อหาที่นี่</p>';
+    } else {
+        container.innerHTML = '<p>' + escapeHtml(content) + '</p>';
+    }
+}
+
+async function handleSummarize() {
+    if (!extractedText.trim()) {
+        showError('ไม่มีเนื้อหาที่ต้องการสรุป');
+        return;
+    }
+
+    if (GOOGLE_API_KEY === 'YOUR_API_KEY_HERE') {
+        showError('⚠️ กรุณาตั้ง API Key ก่อน! แก้ไขไฟล์ script.js และใส่ Google Gemini API Key');
+        return;
+    }
+
+    try {
+        showLoading(true);
+        
+        const level = summaryLevel.value;
+        const summaryPrompt = getSummaryPrompt(level, extractedText);
+        
+        updateProgress(50, 'กำลังส่งไปยัง AI...');
+        
+        const response = await fetch(`${GOOGLE_API_URL}?key=${GOOGLE_API_KEY}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [{
+                        text: summaryPrompt
+                    }]
+                }]
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        updateProgress(75, 'กำลังประมวลผลผลลัพธ์...');
+        
+        const data = await response.json();
+        
+        if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0]) {
+            summarizedText = data.candidates[0].content.parts[0].text;
+            displayContent(summarizedText, summaryContent);
+            downloadBtn.disabled = false;
+            hideError();
+        } else {
+            throw new Error('ไม่ได้รับการตอบสนองจาก AI');
+        }
+
+        updateProgress(100, 'เสร็จสิ้น');
+        showLoading(false);
+    } catch (error) {
+        console.error('Error:', error);
+        showError('เกิดข้อผิดพลาด: ' + error.message);
+        showLoading(false);
+    }
+}
+
+function getSummaryPrompt(level, text) {
+    const prompts = {
+        short: `สรุปข้อความต่อไปนี้ให้เหลือประมาณ 50% ของความยาวเดิม โดยเก็บประเด็นหลักเอาไว้:\n\n${text}`,
+        medium: `สรุปข้อความต่อไปนี้ให้เหลือประมาณ 30% ของความยาวเดิม โดยเก็บประเด็นที่สำคัญที่สุดเอาไว้:\n\n${text}`,
+        long: `สรุปข้อความต่อไปนี้ให้เหลือประมาณ 20% ของความยาวเดิม โดยเก็บเฉพาะประเด็นหลักที่สำคัญที่สุด:\n\n${text}`
+    };
+    return prompts[level] || prompts.medium;
+}
+
+function handleDownloadPDF() {
+    if (!summarizedText.trim()) {
+        showError('ไม่มีเนื้อหาที่ต้องการดาวน์โหลด');
+        return;
+    }
+
+    try {
+        const element = document.createElement('div');
+        element.innerHTML = `
+            <h1>สรุปเนื้อหา</h1>
+            <hr>
+            <h2>เนื้อหาต้นฉบับ:</h2>
+            <p>${escapeHtml(extractedText).replace(/\n/g, '<br>')}</p>
+            <hr>
+            <h2>สรุป:</h2>
+            <p>${escapeHtml(summarizedText).replace(/\n/g, '<br>')}</p>
+        `;
+
+        const opt = {
+            margin: 10,
+            filename: 'summarized-content.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2 },
+            jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+        };
+
+        html2pdf().set(opt).from(element).save();
+        hideError();
+    } catch (error) {
+        console.error('Error:', error);
+        showError('เกิดข้อผิดพลาด: ' + error.message);
+    }
+}
+
+function showLoading(show) {
+    loading.style.display = show ? 'flex' : 'none';
+}
+
+function showError(message) {
+    errorMessage.textContent = '❌ ' + message;
+    errorMessage.style.display = 'block';
+}
+
+function hideError() {
+    errorMessage.style.display = 'none';
+}
+
+function escapeHtml(text) {
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+}
