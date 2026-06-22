@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Summarizer - สรุปเนื้อหาเรียน</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Content Summarizer</h1>
+            <p>สรุปเนื้อหาเรียนอัตโนมัติด้วย AI</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <h2>📤 อัปโหลดไฟล์</h2>
+                <div class="upload-area" id="uploadArea">
+                    <p>ลากไฟล์มาที่นี่ หรือคลิกเพื่อเลือก</p>
+                    <input type="file" id="fileInput" accept="image/*,.txt" hidden>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <p>📄 ไฟล์ที่เลือก: <span id="fileName"></span></p>
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <p id="progressText">0%</p>
+                </div>
+            </section>
+
+            <!-- Content Section -->
+            <section class="content-section">
+                <h2>📝 เนื้อหาต้นฉบับ</h2>
+                <div class="content-box" id="originalContent">
+                    <p class="placeholder">เนื้อหาจะแสดงที่นี่...</p>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="summary-section">
+                <h2>✨ สรุปเนื้อหา</h2>
+                <div class="controls">
+                    <label for="summaryLevel">ระดับการสรุป:</label>
+                    <select id="summaryLevel">
+                        <option value="short">สั้น (50%)</option>
+                        <option value="medium" selected>ปานกลาง (30%)</option>
+                        <option value="long">ยาว (20%)</option>
+                    </select>
+                </div>
+                <button id="summarizeBtn" class="btn-primary" disabled>🤖 สรุปเนื้อหา</button>
+                <div class="summary-box" id="summaryContent">
+                    <p class="placeholder">สรุปจะแสดงที่นี่...</p>
+                </div>
+            </section>
+
+            <!-- Download Section -->
+            <section class="download-section">
+                <button id="downloadBtn" class="btn-success" disabled>📥 ดาวน์โหลด PDF</button>
+            </section>
+        </main>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>กำลังประมวลผล...</p>
+        </div>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
